@@ -1,7 +1,7 @@
 {
   "name": "k45-ips-v2",
   "description": "Очищенный список IPv4/IPv6 для маршрутизации через VPN",
-  "updated_at": "2026-12-19T22:09:45Z",
+  "updated_at": "2026-12-19T22:15:40Z",
   "country_code": "K45",
   "sha256": "4e033dcfbea375b489f6be93069b711bac1c1be3ddbc3f2679c309fe4ff40e07",
   "sha256_dat": "8621b316f603f012d286c0ec4913efd17ec4d67911d64cfbb9a7264c50d3bebd",
@@ -13,8 +13,17 @@
     "ipv6_addresses": "0",
     "ipv6_64_equivalent": 0.0
   },
-  "previous": null,
-  "change": null,
+  "previous": {
+    "ipv4_addresses": 8077161,
+    "ipv6_addresses": "0",
+    "total_cidrs": 52986
+  },
+  "change": {
+    "ipv4_percent": 0.0,
+    "ipv6_percent": 0.0,
+    "large": false,
+    "allowed": false
+  },
   "sources": [
     {
       "key": "antifilter-ip",
