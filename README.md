@@ -113,9 +113,13 @@ IPv6-префиксы `2606:50c0::/32` и `2a0a:a440::/29` автоматиче�
 ### GitHub (обновляется автоматически)
 
 Источник `github-meta` в `sources.json` при каждой сборке загружает
-`https://api.github.com/meta` и берёт все IP-категории, кроме `actions` и
-`actions_macos` (это пул машин GitHub Actions, около 29 млн адресов; для
-работы сайта он не нужен). В сборку входят IPv4- и IPv6-диапазоны, а также
+`https://api.github.com/meta` и берёт фиксированный список IP-категорий:
+`hooks`, `web`, `shared_ingress`, `api`, `git`, `github_enterprise_importer`,
+`packages`, `pages`, `importer`, `codespaces`, `copilot` (все публичные
+IP-категории GitHub на 2026-12-20). Не берутся `actions` и `actions_macos`
+(это пул машин GitHub Actions, около 29 млн адресов; для работы сайта он
+не нужен) и не-CIDR списки вроде `domains`/`ssh_keys`. В сборку входят
+IPv4- и IPv6-диапазоны, а также
 CDN-блок GitHub `185.199.108.0/22` — он есть в ответе `meta` в категориях
 `hooks`, `web`, `api`, `git` и других. Из этого блока отвечают
 `github.githubassets.com` (скрипты и картинки),
