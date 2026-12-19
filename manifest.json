@@ -1,7 +1,7 @@
 {
   "name": "k45-ips-v2",
   "description": "Очищенный список IPv4/IPv6 для маршрутизации через VPN",
-  "updated_at": "2026-12-19T23:36:36Z",
+  "updated_at": "2026-12-19T23:41:07Z",
   "country_code": "K45",
   "sha256": "440189995388e49b58ea062e27c68c650eb9e1375b04bf36c6f141b9a5749535",
   "sha256_dat": "2418a06e70bb638bf0781f0c872e8737f4c54caca78b49de45b5843625833fed",
@@ -96,6 +96,18 @@
       "ignored_lines": 0,
       "bytes": 471886,
       "sha256": "5812c97fd18e82e9df9ed259f3204d02542ede8d7db3467895f665451f550eab"
+    },
+    {
+      "key": "github-meta",
+      "name": "GitHub — официальные диапазоны (api.github.com/meta)",
+      "url": "https://api.github.com/meta",
+      "status": "ok",
+      "entries": 750,
+      "ipv4_entries": 734,
+      "ipv6_entries": 16,
+      "ignored_lines": 0,
+      "bytes": 181699,
+      "sha256": "35909e234003dc1dbcc693dc54403ddb36c44cfe37034eca4bc2f59ae171379e"
     }
   ],
   "exclusions": {
@@ -108,7 +120,7 @@
     "bogon_prefixes": 33
   },
   "extras": {
-    "extra_vpn_prefixes": 329,
+    "extra_vpn_prefixes": 1,
     "extra_direct_prefixes": 0,
     "direct_removed_ipv4_addresses": 0,
     "direct_removed_ipv6_addresses": "0"

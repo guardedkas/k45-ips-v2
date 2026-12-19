@@ -28,6 +28,23 @@ FETCH_TIMEOUT = 60
 USER_AGENT = "k45-ips-v2-builder/1.0 (+https://github.com/guardedkas/k45-ips-v2)"
 RIPE_RU_URL = "https://stat.ripe.net/data/country-resource-list/data.json?resource=RU&v4_format=prefix"
 
+# Официальные публичные диапазоны GitHub из https://api.github.com/meta.
+# Категории actions/actions_macos намеренно не берём: это пул машин
+# GitHub Actions (около 29 млн адресов), не нужный для работы сайта.
+GITHUB_META_CATEGORIES = (
+    "hooks",
+    "web",
+    "shared_ingress",
+    "api",
+    "git",
+    "github_enterprise_importer",
+    "packages",
+    "pages",
+    "importer",
+    "codespaces",
+    "copilot",
+)
+
 # IANA special-purpose / непубличные диапазоны. Вычитаются и из IPv4, и из IPv6.
 BOGONS = [
     # IPv4
@@ -194,6 +211,39 @@ def parse_cidr_text(text: str, *, strict: bool = False) -> tuple[list[Network], 
     return networks, ignored
 
 
+def parse_github_meta(text: str) -> tuple[list[Network], list[str]]:
+    """Разбирает ответ https://api.github.com/meta.
+
+    Берутся только перечисленные выше IP-категории; actions/actions_macos
+    и не-CIDR списки вроде domains/ssh_keys игнорируются. Изменение формата
+    или пропажа ожидаемой категории останавливает сборку, чтобы старые
+    файлы не остались без обновления незаметно.
+    """
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise BuildError(f"GitHub meta: не удалось разобрать JSON: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise BuildError("GitHub meta: ожидался JSON-объект")
+    networks: list[Network] = []
+    for key in GITHUB_META_CATEGORIES:
+        values = payload.get(key)
+        if not isinstance(values, list) or not values:
+            raise BuildError(
+                f"GitHub meta: категория «{key}» отсутствует, пуста или не является списком"
+            )
+        for raw in values:
+            if not isinstance(raw, str):
+                raise BuildError(f"GitHub meta: в категории «{key}» не строка: {raw!r}")
+            try:
+                networks.append(ipaddress.ip_network(raw, strict=True))
+            except ValueError as exc:
+                raise BuildError(
+                    f"GitHub meta: в категории «{key}» неверный CIDR «{raw}»: {exc}"
+                ) from exc
+    return networks, []
+
+
 def load_extra_file(path: Path) -> list[Network]:
     """Ручной файл: любая ошибка в строке останавливает сборку."""
     if not path.exists():
@@ -275,6 +325,11 @@ def load_sources() -> list[dict]:
             raise BuildError(
                 f"sources.json: все источники обязательные (required: true) — {item['name']}"
             )
+        source_format = item.get("format", "text")
+        if source_format not in ("text", "github-meta"):
+            raise BuildError(
+                f"sources.json: неизвестный format {source_format!r} — {item['name']}"
+            )
     return data
 
 
@@ -288,7 +343,10 @@ def collect_sources(sources: list[dict]) -> tuple[list[Network], list[dict]]:
             text = raw.decode("utf-8-sig")
         except UnicodeDecodeError as exc:
             raise BuildError(f"{item['name']}: ответ не в UTF-8: {exc}") from exc
-        networks, ignored = parse_cidr_text(text, strict=False)
+        if item.get("format", "text") == "github-meta":
+            networks, ignored = parse_github_meta(text)
+        else:
+            networks, ignored = parse_cidr_text(text, strict=False)
         if not networks:
             raise BuildError(f"{item['name']}: не найдено ни одной сети (источник пуст)")
         too_wide = [

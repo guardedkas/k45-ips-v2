@@ -1,4 +1,5 @@
 import ipaddress
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -131,6 +132,35 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(any(x.version == 6 for x in bogons))
         for x in bogons:
             self.assertEqual(str(ipaddress.ip_network(str(x))), str(x))
+
+
+class GitHubMetaTests(unittest.TestCase):
+    def test_parse_github_meta_keeps_official_and_cdn_skips_actions(self):
+        payload = {key: ["192.0.2.0/24"] for key in build.GITHUB_META_CATEGORIES}
+        payload["hooks"] = ["185.199.108.0/22", "185.199.109.0/24"]
+        payload["actions"] = ["3.0.0.0/8"]
+        payload["actions_macos"] = ["4.0.0.0/8"]
+        payload["domains"] = ["github.com"]
+        payload["ssh_keys"] = ["ssh-ed25519 AAAA"]
+        nets, ignored = build.parse_github_meta(json.dumps(payload))
+        self.assertEqual(ignored, [])
+        self.assertEqual(len(nets), len(build.GITHUB_META_CATEGORIES) + 1)
+        self.assertIn(n("185.199.108.0/22"), nets)
+        self.assertIn(n("192.0.2.0/24"), nets)
+        self.assertNotIn(n("3.0.0.0/8"), nets)
+        self.assertNotIn(n("4.0.0.0/8"), nets)
+
+    def test_parse_github_meta_requires_all_categories(self):
+        payload = {key: ["192.0.2.0/24"] for key in build.GITHUB_META_CATEGORIES}
+        del payload["api"]
+        with self.assertRaises(build.BuildError):
+            build.parse_github_meta(json.dumps(payload))
+
+    def test_parse_github_meta_rejects_invalid_cidr(self):
+        payload = {key: ["192.0.2.0/24"] for key in build.GITHUB_META_CATEGORIES}
+        payload["web"] = ["not-a-cidr"]
+        with self.assertRaises(build.BuildError):
+            build.parse_github_meta(json.dumps(payload))
 
 
 if __name__ == "__main__":

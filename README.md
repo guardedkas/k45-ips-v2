@@ -21,9 +21,10 @@ GL.iNet Flint 2 (GL-MT6000) и для `.dat` в v2rayA. Собирается а�
 
 На 2026-12-20 в списке 53 304 сети: 8 090 937 IPv4-адресов (около 0,19 %
 всего IPv4) и два IPv6-префикса. RKN-источники публикуют только IPv4;
-IPv6-префиксы `2606:50c0::/32` и `2a0a:a440::/29` добавлены из официальных
-диапазонов GitHub через `extra-vpn.txt`. Сборщик IPv6 поддерживает — новые
-сети можно добавить туда же или новым источником.
+IPv6-префиксы `2606:50c0::/32` и `2a0a:a440::/29` автоматически приходят
+из официального источника `github-meta` (`https://api.github.com/meta`).
+Сборщик IPv6 поддерживает — новые сети можно добавить в `extra-vpn.txt`
+или новым источником.
 
 ## Как это работает
 
@@ -50,7 +51,8 @@ IPv6-префиксы `2606:50c0::/32` и `2a0a:a440::/29` добавлены и
 
 ## Источники
 
-В сборке участвуют только шесть RKN-списков (все обязательные):
+В сборке участвуют шесть RKN-списков и официальный источник `github-meta`
+(все обязательные):
 
 | Ключ | Источник |
 |---|---|
@@ -60,6 +62,7 @@ IPv6-префиксы `2606:50c0::/32` и `2a0a:a440::/29` добавлены и
 | `antifilter-allyouneed` | antifilter.download — `allyouneed.lst` |
 | `bol-van-ipban4` | bol-van/rulist — `reestr_ipban4.txt` |
 | `refilter-ipsum` | Re-filter-lists — `ipsum.lst` |
+| `github-meta` | GitHub — официальные диапазоны из `https://api.github.com/meta` |
 
 Исключения (RU и служебные сети) берутся из RIPE Resource List для страны RU
 и списка IANA special-purpose из `build.py`.
@@ -71,11 +74,12 @@ IPv6-префиксы `2606:50c0::/32` и `2a0a:a440::/29` добавлены и
 - Полные диапазоны Cloudflare, Fastly, AWS, Google, Oracle, DigitalOcean,
   Azure и ASN-диапазоны провайдеров — иначе в VPN ушли бы почти весь
   Cloudflare и AWS. Исключение — официальные диапазоны GitHub и его
-  CDN-блок `185.199.108.0/22`, добавленные точечно в `extra-vpn.txt`.
+  CDN-блок `185.199.108.0/22`: они автоматически приходят из источника
+  `github-meta`.
 - Сервисные и community-списки (Telegram, Meta, Zoom, Discord, Re-filter,
   iamwildtuna, itdoginfo, V3nilla, Apple iCloud egress) — берутся только
   точечные адреса через `extra-vpn.txt`. GitHub — исключение: его диапазоны
-  и CDN добавлены в `extra-vpn.txt`.
+  и CDN обновляет источник `github-meta`.
 - Мёртвые или пустые источники: `reestr.rublacklist.net` (HTTP 500),
   зеркала antifilter.network (пустой ответ), старый `zapret` `dump-00.csv`.
 - Spamhaus DROP и Tor exit nodes — это санкционные/около-VPN списки, к
@@ -106,23 +110,24 @@ IPv6-префиксы `2606:50c0::/32` и `2a0a:a440::/29` добавлены и
 Точечные адреса проектов нужно подбирать вручную; целиком облака в базовый
 список не входят.
 
-### GitHub (добавлено 2026-12-20)
+### GitHub (обновляется автоматически)
 
-В `extra-vpn.txt` добавлены:
+Источник `github-meta` в `sources.json` при каждой сборке загружает
+`https://api.github.com/meta` и берёт все IP-категории, кроме `actions` и
+`actions_macos` (это пул машин GitHub Actions, около 29 млн адресов; для
+работы сайта он не нужен). В сборку входят IPv4- и IPv6-диапазоны, а также
+CDN-блок GitHub `185.199.108.0/22` — он есть в ответе `meta` в категориях
+`hooks`, `web`, `api`, `git` и других. Из этого блока отвечают
+`github.githubassets.com` (скрипты и картинки),
+`avatars.githubusercontent.com`, `raw.githubusercontent.com`,
+`media.githubusercontent.com` и файлы релизов. Блок принадлежит GitHub, Inc.
+(RIPE `US-GITHUB-20170413`) и анонсируется через Fastly (AS54113); это не
+все сети Fastly.
 
-- официальные диапазоны GitHub из `https://api.github.com/meta` — все
-  IPv4- и IPv6-категории, кроме `actions` и `actions_macos` (это пул машин
-  GitHub Actions, около 29 млн адресов; для работы сайта он не нужен);
-- CDN-блок GitHub `185.199.108.0/22` — из него отвечают
-  `github.githubassets.com` (скрипты и картинки),
-  `avatars.githubusercontent.com`, `raw.githubusercontent.com`,
-  `media.githubusercontent.com` и файлы релизов. Блок принадлежит GitHub, Inc.
-  (RIPE `US-GITHUB-20170413`) и анонсируется через Fastly (AS54113); это не
-  все сети Fastly.
-
-Диапазоны GitHub взяты снимком на 2026-12-20 и автоматически не обновляются.
-Снимок при необходимости обновляется вручную (`gh api meta`) и заменой блока
-в `extra-vpn.txt`.
+В `extra-vpn.txt` диапазоны GitHub больше не хранятся: раньше это был
+ручной снимок, теперь он не нужен. Если GitHub изменит формат ответа или
+уберёт одну из ожидаемых категорий, сборка остановится, а прежние файлы
+останутся без изменений.
 
 ## Автоматическое обновление
 
@@ -158,7 +163,7 @@ python3 build.py
 | `build.py` | Загрузка, чистка, проверки, запись txt/dat/manifest. |
 | `sources.json` | Список обязательных источников. |
 | `extra-vpn.txt`, `extra-direct.txt` | Ручные добавки. |
-| `tests/test_build.py` | 12 тестов интервальной арифметики, сборки, форматов. |
+| `tests/test_build.py` | 15 тестов интервальной арифметики, сборки, форматов и GitHub meta. |
 | `.github/workflows/update-list.yml` | Ежедневный запуск и публикация. |
 | `k45ip.txt`, `k45ip.dat`, `manifest.json` | Результат последней удачной сборки. |
 

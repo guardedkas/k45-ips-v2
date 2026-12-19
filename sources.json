@@ -34,5 +34,12 @@
     "name": "Re-filter-lists — ipsum.lst",
     "url": "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/ipsum.lst",
     "required": true
+  },
+  {
+    "key": "github-meta",
+    "name": "GitHub — официальные диапазоны (api.github.com/meta)",
+    "url": "https://api.github.com/meta",
+    "required": true,
+    "format": "github-meta"
   }
 ]
