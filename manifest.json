@@ -1,7 +1,7 @@
 {
   "name": "k45-ips-v2",
   "description": "Очищенный список IPv4/IPv6 для маршрутизации через VPN",
-  "updated_at": "2026-12-19T23:41:07Z",
+  "updated_at": "2026-12-19T23:41:43Z",
   "country_code": "K45",
   "sha256": "440189995388e49b58ea062e27c68c650eb9e1375b04bf36c6f141b9a5749535",
   "sha256_dat": "2418a06e70bb638bf0781f0c872e8737f4c54caca78b49de45b5843625833fed",
