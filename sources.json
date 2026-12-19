@@ -1,0 +1,38 @@
+[
+  {
+    "key": "antifilter-ip",
+    "name": "antifilter.download — ip.lst",
+    "url": "https://antifilter.download/list/ip.lst",
+    "required": true
+  },
+  {
+    "key": "antifilter-subnet",
+    "name": "antifilter.download — subnet.lst",
+    "url": "https://antifilter.download/list/subnet.lst",
+    "required": true
+  },
+  {
+    "key": "antifilter-ipsum",
+    "name": "antifilter.download — ipsum.lst",
+    "url": "https://antifilter.download/list/ipsum.lst",
+    "required": true
+  },
+  {
+    "key": "antifilter-allyouneed",
+    "name": "antifilter.download — allyouneed.lst",
+    "url": "https://antifilter.download/list/allyouneed.lst",
+    "required": true
+  },
+  {
+    "key": "bol-van-ipban4",
+    "name": "bol-van/rulist — reestr_ipban4.txt",
+    "url": "https://raw.githubusercontent.com/bol-van/rulist/refs/heads/main/reestr_ipban4.txt",
+    "required": true
+  },
+  {
+    "key": "refilter-ipsum",
+    "name": "Re-filter-lists — ipsum.lst",
+    "url": "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/ipsum.lst",
+    "required": true
+  }
+]

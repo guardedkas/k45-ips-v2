@@ -1,0 +1,52 @@
+name: Update list
+
+on:
+  schedule:
+    # Раз в сутки: 03:17 UTC = 06:17 UTC+4.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      allow_large_change:
+        description: "Разрешить изменение списка больше 20% за один запуск"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-list
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Show Python version
+        run: python3 --version
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build list
+        env:
+          ALLOW_LARGE_CHANGE: ${{ inputs.allow_large_change || 'false' }}
+        run: python3 build.py
+
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          git add k45ip.txt k45ip.dat manifest.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update list $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push
