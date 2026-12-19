@@ -19,10 +19,11 @@ GL.iNet Flint 2 (GL-MT6000) и для `.dat` в v2rayA. Собирается а�
 - роутер: `https://raw.githubusercontent.com/guardedkas/k45-ips-v2/main/k45ip.txt`
 - v2rayA: `https://raw.githubusercontent.com/guardedkas/k45-ips-v2/main/k45ip.dat`
 
-На 2026-12-20 в списке 52 986 сетей и 8 077 161 IPv4-адрес (около 0,19 %
-всего IPv4). IPv6-сетей пока нет: выбранные RKN-источники публикуют только
-IPv4. Сборщик IPv6 поддерживает — его можно добавить в `extra-vpn.txt` или
-новым источником.
+На 2026-12-20 в списке 53 304 сети: 8 090 937 IPv4-адресов (около 0,19 %
+всего IPv4) и два IPv6-префикса. RKN-источники публикуют только IPv4;
+IPv6-префиксы `2606:50c0::/32` и `2a0a:a440::/29` добавлены из официальных
+диапазонов GitHub через `extra-vpn.txt`. Сборщик IPv6 поддерживает — новые
+сети можно добавить туда же или новым источником.
 
 ## Как это работает
 
@@ -67,12 +68,14 @@ IPv4. Сборщик IPv6 поддерживает — его можно доб�
 
 - `reestr_smart4.txt` — округляет адреса до огромных блоков (вплоть до `/8`);
   один он даёт около 236 млн адресов и раздувает список.
-- Целые диапазоны Cloudflare, Fastly, AWS, Google, Oracle, DigitalOcean,
+- Полные диапазоны Cloudflare, Fastly, AWS, Google, Oracle, DigitalOcean,
   Azure и ASN-диапазоны провайдеров — иначе в VPN ушли бы почти весь
-  Cloudflare и AWS.
+  Cloudflare и AWS. Исключение — официальные диапазоны GitHub и его
+  CDN-блок `185.199.108.0/22`, добавленные точечно в `extra-vpn.txt`.
 - Сервисные и community-списки (Telegram, Meta, Zoom, Discord, Re-filter,
   iamwildtuna, itdoginfo, V3nilla, Apple iCloud egress) — берутся только
-  точечные адреса через `extra-vpn.txt`.
+  точечные адреса через `extra-vpn.txt`. GitHub — исключение: его диапазоны
+  и CDN добавлены в `extra-vpn.txt`.
 - Мёртвые или пустые источники: `reestr.rublacklist.net` (HTTP 500),
   зеркала antifilter.network (пустой ответ), старый `zapret` `dump-00.csv`.
 - Spamhaus DROP и Tor exit nodes — это санкционные/около-VPN списки, к
@@ -102,6 +105,24 @@ IPv4. Сборщик IPv6 поддерживает — его можно доб�
 
 Точечные адреса проектов нужно подбирать вручную; целиком облака в базовый
 список не входят.
+
+### GitHub (добавлено 2026-12-20)
+
+В `extra-vpn.txt` добавлены:
+
+- официальные диапазоны GitHub из `https://api.github.com/meta` — все
+  IPv4- и IPv6-категории, кроме `actions` и `actions_macos` (это пул машин
+  GitHub Actions, около 29 млн адресов; для работы сайта он не нужен);
+- CDN-блок GitHub `185.199.108.0/22` — из него отвечают
+  `github.githubassets.com` (скрипты и картинки),
+  `avatars.githubusercontent.com`, `raw.githubusercontent.com`,
+  `media.githubusercontent.com` и файлы релизов. Блок принадлежит GitHub, Inc.
+  (RIPE `US-GITHUB-20170413`) и анонсируется через Fastly (AS54113); это не
+  все сети Fastly.
+
+Диапазоны GitHub взяты снимком на 2026-12-20 и автоматически не обновляются.
+Снимок при необходимости обновляется вручную (`gh api meta`) и заменой блока
+в `extra-vpn.txt`.
 
 ## Автоматическое обновление
 
