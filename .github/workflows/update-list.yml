@@ -36,6 +36,7 @@ jobs:
       - name: Build list
         env:
           ALLOW_LARGE_CHANGE: ${{ inputs.allow_large_change || 'false' }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 build.py
 
       - name: Commit and push if changed

@@ -1,7 +1,9 @@
 import ipaddress
 import json
+import os
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -161,6 +163,52 @@ class GitHubMetaTests(unittest.TestCase):
         payload["web"] = ["not-a-cidr"]
         with self.assertRaises(build.BuildError):
             build.parse_github_meta(json.dumps(payload))
+
+
+class FetchAuthTests(unittest.TestCase):
+    class _Response:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self, limit):
+            return b"ok"
+
+    def _headers_for(self, url, token):
+        captured = {}
+        env = {k: v for k, v in os.environ.items() if k != "GITHUB_TOKEN"}
+        if token is not None:
+            env["GITHUB_TOKEN"] = token
+
+        def fake_urlopen(req, timeout):
+            captured.update(dict(req.header_items()))
+            return self._Response()
+
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch(
+            "urllib.request.urlopen", side_effect=fake_urlopen
+        ):
+            self.assertEqual(
+                build.fetch_bytes(url, label="test"),
+                b"ok",
+            )
+        return {key.lower(): value for key, value in captured.items()}
+
+    def test_api_github_uses_bearer_token(self):
+        headers = self._headers_for("https://api.github.com/meta", "test-token")
+        self.assertEqual(headers.get("authorization"), "Bearer test-token")
+        self.assertIn("k45-ips-v2-builder", headers.get("user-agent", ""))
+
+    def test_api_github_is_anonymous_without_token(self):
+        headers = self._headers_for("https://api.github.com/meta", None)
+        self.assertNotIn("authorization", headers)
+
+    def test_token_is_not_sent_to_other_hosts(self):
+        headers = self._headers_for("https://antifilter.download/list/ip.lst", "test-token")
+        self.assertNotIn("authorization", headers)
 
 
 if __name__ == "__main__":

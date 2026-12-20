@@ -14,6 +14,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -282,7 +283,11 @@ def fetch_bytes(url: str, *, label: str) -> bytes:
     last_error: Exception | None = None
     for attempt in range(1, FETCH_ATTEMPTS + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            headers = {"User-Agent": USER_AGENT}
+            token = os.environ.get("GITHUB_TOKEN", "").strip()
+            if token and urllib.parse.urlsplit(url).hostname == "api.github.com":
+                headers["Authorization"] = f"Bearer {token}"
+            req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as response:
                 status = getattr(response, "status", 200)
                 if status != 200:
