@@ -19,8 +19,8 @@ GL.iNet Flint 2 (GL-MT6000) и для `.dat` в v2rayA. Собирается а�
 - роутер: `https://raw.githubusercontent.com/guardedkas/k45-ips-v2/main/k45ip.txt`
 - v2rayA: `https://raw.githubusercontent.com/guardedkas/k45-ips-v2/main/k45ip.dat`
 
-На 2026-12-20 в списке 53 304 сети: 8 090 937 IPv4-адресов (около 0,19 %
-всего IPv4) и два IPv6-префикса. RKN-источники публикуют только IPv4;
+Актуальные цифры (число сетей и адресов) — в `manifest.json`, в разделе
+`statistics`; они обновляются при каждой сборке. RKN-источники публикуют только IPv4;
 IPv6-префиксы `2606:50c0::/32` и `2a0a:a440::/29` автоматически приходят
 из официального источника `github-meta` (`https://api.github.com/meta`).
 Сборщик IPv6 поддерживает — новые сети можно добавить в `extra-vpn.txt`
