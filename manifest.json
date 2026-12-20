@@ -1,25 +1,25 @@
 {
   "name": "k45-ips-v2",
   "description": "Очищенный список IPv4/IPv6 для маршрутизации через VPN",
-  "updated_at": "2026-12-19T23:53:22Z",
+  "updated_at": "2026-12-20T13:33:06Z",
   "country_code": "K45",
-  "sha256": "cb76cdc536d0a48cb21b33f6a87e1f42d0fc2506364f24a70b2215b8dab43e7f",
-  "sha256_dat": "517b1e4f498ece5e89578bb70bad85b4e93bba4a938c27a0a8513826167f84e3",
+  "sha256": "f71ac6a83109861394d14d65fdb884df6c2863fdfb597b5e741bb3c7886c9113",
+  "sha256_dat": "0962fcb9919b30d7bb27fe2a9ed62fa2f7576b0fc426768c69358483bd272be2",
   "statistics": {
-    "total_cidrs": 53416,
-    "ipv4_cidrs": 53414,
+    "total_cidrs": 53463,
+    "ipv4_cidrs": 53461,
     "ipv6_cidrs": 2,
-    "ipv4_addresses": 8123151,
+    "ipv4_addresses": 8123226,
     "ipv6_addresses": "713053462628379038341895553024",
     "ipv6_64_equivalent": 38654705664.0
   },
   "previous": {
-    "ipv4_addresses": 8090937,
+    "ipv4_addresses": 8123151,
     "ipv6_addresses": "713053462628379038341895553024",
-    "total_cidrs": 53304
+    "total_cidrs": 53416
   },
   "change": {
-    "ipv4_percent": 0.4,
+    "ipv4_percent": 0.0,
     "ipv6_percent": 0.0,
     "large": false,
     "allowed": false
@@ -78,12 +78,12 @@
       "name": "bol-van/rulist — reestr_ipban4.txt",
       "url": "https://raw.githubusercontent.com/bol-van/rulist/refs/heads/main/reestr_ipban4.txt",
       "status": "ok",
-      "entries": 72335,
-      "ipv4_entries": 72335,
+      "entries": 72638,
+      "ipv4_entries": 72638,
       "ipv6_entries": 0,
       "ignored_lines": 0,
-      "bytes": 1046928,
-      "sha256": "44452a0c671a70e1a7221afdf0a102361eaea88ca8f5991166f29aa6407fda9d"
+      "bytes": 1051458,
+      "sha256": "9b1bb18fb10737a29553128c03ff370460288ddfc92699a1fccbfc88a2349476"
     },
     {
       "key": "refilter-ipsum",
@@ -115,7 +115,7 @@
       "url": "https://stat.ripe.net/data/country-resource-list/data.json?resource=RU&v4_format=prefix",
       "ipv4_prefixes": 11536,
       "ipv6_prefixes": 2175,
-      "bytes": 290071
+      "bytes": 290068
     },
     "bogon_prefixes": 33
   },
