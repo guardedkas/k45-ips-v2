@@ -71,15 +71,15 @@ IPv6-префиксы `2606:50c0::/32` и `2a0a:a440::/29` автоматиче�
 
 - `reestr_smart4.txt` — округляет адреса до огромных блоков (вплоть до `/8`);
   один он даёт около 236 млн адресов и раздувает список.
-- Полные диапазоны Cloudflare, Fastly, AWS, Google, Oracle, DigitalOcean,
-  Azure и ASN-диапазоны провайдеров — иначе в VPN ушли бы почти весь
-  Cloudflare и AWS. Исключение — официальные диапазоны GitHub и его
-  CDN-блок `185.199.108.0/22`: они автоматически приходят из источника
-  `github-meta`.
+- Полные диапазоны AWS, Google, Oracle, DigitalOcean, Azure и ASN-диапазоны
+  провайдеров — иначе в VPN ушла бы почти вся облачная инфраструктура.
+  Отдельные исключения: официальные диапазоны GitHub автоматически приходят
+  из `github-meta`; полные сети Cloudflare и Fastly вручную добавлены в
+  `extra-vpn.txt` для npm и PyPI (см. ниже).
 - Сервисные и community-списки (Telegram, Meta, Zoom, Discord, Re-filter,
   iamwildtuna, itdoginfo, V3nilla, Apple iCloud egress) — берутся только
-  точечные адреса через `extra-vpn.txt`. GitHub — исключение: его диапазоны
-  и CDN обновляет источник `github-meta`.
+  точечные адреса через `extra-vpn.txt`. Исключения: GitHub обновляется
+  автоматически, npm и PyPI — вручную полными сетями CDN.
 - Мёртвые или пустые источники: `reestr.rublacklist.net` (HTTP 500),
   зеркала antifilter.network (пустой ответ), старый `zapret` `dump-00.csv`.
 - Spamhaus DROP и Tor exit nodes — это санкционные/около-VPN списки, к
@@ -132,6 +132,26 @@ CDN-блок GitHub `185.199.108.0/22` — он есть в ответе `meta` 
 ручной снимок, теперь он не нужен. Если GitHub изменит формат ответа или
 уберёт одну из ожидаемых категорий, сборка остановится, а прежние файлы
 останутся без изменений.
+
+### npm и PyPI (добавлены вручную)
+
+В `extra-vpn.txt` добавлены полные официальные диапазоны Cloudflare
+(15 IPv4 + 7 IPv6) и Fastly (21 IPv4 + 3 IPv6). `registry.npmjs.org` и
+`www.npmjs.com` работают через Cloudflare, а `pypi.org` и
+`files.pythonhosted.org` — через Fastly. У этих сервисов нет собственных
+постоянных диапазонов: они используют общие anycast-сети CDN, поэтому
+через VPN будет идти и другой трафик Cloudflare/Fastly.
+
+Снимок сетей сделан 2026-12-24. Cloudflare взят из
+`https://api.cloudflare.com/client/v4/ips`; Fastly — из зеркала
+`https://cloud-ip-ranges.com/download/fastly.json`, потому что
+официальный `https://api.fastly.com/public-ip-list` из РФ отдаёт 403.
+Диапазоны не обновляются автоматически: их нужно периодически сверять
+и дописывать в `extra-vpn.txt` вручную.
+
+Первая сборка после добавления зафиксирует скачок размера больше 20 %
+(это ожидаемо). В новом окне нужно вручную запустить workflow с галочкой
+`allow_large_change`; дальше обычный ежедневный запуск работает как обычно.
 
 ## Автоматическое обновление
 
