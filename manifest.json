@@ -1,25 +1,25 @@
 {
   "name": "k45-ips-v2",
   "description": "Очищенный список IPv4/IPv6 для маршрутизации через VPN",
-  "updated_at": "2026-12-25T10:26:49Z",
+  "updated_at": "2026-12-26T09:53:59Z",
   "country_code": "K45",
-  "sha256": "621e068ea752fcec58358fdecbb2fb6f7bd51dfa59b261f228394717ade04557",
-  "sha256_dat": "83f217a4e6868e999011a34d8a4df1dfc2c4454f033d5f3adb6852ca90575b91",
+  "sha256": "32e8192edea8841e8958530345445d238f3e3bb8e23340179bd520f63ed1ba41",
+  "sha256_dat": "9f7262d832ab8a022afa96155c44af1ed0e1b0bbe3596e397065e887aa73fa47",
   "statistics": {
-    "total_cidrs": 52516,
-    "ipv4_cidrs": 52504,
+    "total_cidrs": 52376,
+    "ipv4_cidrs": 52364,
     "ipv6_cidrs": 12,
-    "ipv4_addresses": 8995308,
+    "ipv4_addresses": 9027063,
     "ipv6_addresses": "2139160387885137115025686659072",
     "ipv6_64_equivalent": 115964116992.0
   },
   "previous": {
-    "ipv4_addresses": 9055554,
+    "ipv4_addresses": 8995308,
     "ipv6_addresses": "2139160387885137115025686659072",
-    "total_cidrs": 52363
+    "total_cidrs": 52516
   },
   "change": {
-    "ipv4_percent": -0.67,
+    "ipv4_percent": 0.35,
     "ipv6_percent": 0.0,
     "large": false,
     "allowed": false
@@ -30,12 +30,12 @@
       "name": "antifilter.download — ip.lst",
       "url": "https://antifilter.download/list/ip.lst",
       "status": "ok",
-      "entries": 34291,
-      "ipv4_entries": 34291,
+      "entries": 34847,
+      "ipv4_entries": 34847,
       "ipv6_entries": 0,
       "ignored_lines": 0,
-      "bytes": 483634,
-      "sha256": "8fbd2e91f91fe9675a6ace4243f7ba6577d3f3466d814e821bc37a710b16cfed"
+      "bytes": 491578,
+      "sha256": "f45e550cd5a543de16e11407627a5f29e286bddf0599406be561e51bf45c0bd0"
     },
     {
       "key": "antifilter-subnet",
@@ -54,24 +54,24 @@
       "name": "antifilter.download — ipsum.lst",
       "url": "https://antifilter.download/list/ipsum.lst",
       "status": "ok",
-      "entries": 13258,
-      "ipv4_entries": 13258,
+      "entries": 13384,
+      "ipv4_entries": 13384,
       "ipv6_entries": 0,
       "ignored_lines": 0,
-      "bytes": 207040,
-      "sha256": "cf398a5103a886b0f4049142888a9b1c4838518a9fe5df3e8b863d624f0ed53a"
+      "bytes": 208970,
+      "sha256": "56bc06fac1052673f948e0ee0003d454c0ad57dde566beeb614de742f9b3f470"
     },
     {
       "key": "antifilter-allyouneed",
       "name": "antifilter.download — allyouneed.lst",
       "url": "https://antifilter.download/list/allyouneed.lst",
       "status": "ok",
-      "entries": 11926,
-      "ipv4_entries": 11926,
+      "entries": 12025,
+      "ipv4_entries": 12025,
       "ipv6_entries": 0,
       "ignored_lines": 0,
-      "bytes": 186201,
-      "sha256": "07895b5483fedfedc82b40dcefd450935221a34bc3bd599f03bbcae1130ffa9c"
+      "bytes": 187717,
+      "sha256": "37c9c9579e66ba900eb0ec3449cf2aa4861ab2be8fda0d09cd54d42f70fea222"
     },
     {
       "key": "bol-van-ipban4",
@@ -113,9 +113,9 @@
   "exclusions": {
     "ripe_ru": {
       "url": "https://stat.ripe.net/data/country-resource-list/data.json?resource=RU&v4_format=prefix",
-      "ipv4_prefixes": 11548,
+      "ipv4_prefixes": 11553,
       "ipv6_prefixes": 2174,
-      "bytes": 290301
+      "bytes": 290416
     },
     "bogon_prefixes": 33
   },
