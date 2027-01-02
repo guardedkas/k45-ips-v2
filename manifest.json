@@ -1,25 +1,25 @@
 {
   "name": "k45-ips-v2",
   "description": "Очищенный список IPv4/IPv6 для маршрутизации через VPN",
-  "updated_at": "2027-01-01T10:59:45Z",
+  "updated_at": "2027-01-02T10:19:06Z",
   "country_code": "K45",
-  "sha256": "c01ee3570c7ae448e0bc1f6a32ba9670ae1b2f8f873f73c98bb677b4e4803051",
-  "sha256_dat": "e2fbbe5786bbe0b1d5441dee7ba5689b2e7b33990f138dc284118cb3e1b3270f",
+  "sha256": "b6930f8bdd9028c74ca849483854f83d724e96b7cd1b3f65d1a5166ddb26fbb9",
+  "sha256_dat": "133f99952a384603f55d8d0517386ae37374a369cdbda65fb404dbd53ce7a785",
   "statistics": {
-    "total_cidrs": 53013,
-    "ipv4_cidrs": 53001,
+    "total_cidrs": 52991,
+    "ipv4_cidrs": 52979,
     "ipv6_cidrs": 12,
-    "ipv4_addresses": 8877470,
+    "ipv4_addresses": 8877453,
     "ipv6_addresses": "2139160387885137115025686659072",
     "ipv6_64_equivalent": 115964116992.0
   },
   "previous": {
-    "ipv4_addresses": 8945128,
+    "ipv4_addresses": 8877470,
     "ipv6_addresses": "2139160387885137115025686659072",
-    "total_cidrs": 52774
+    "total_cidrs": 53013
   },
   "change": {
-    "ipv4_percent": -0.76,
+    "ipv4_percent": -0.0,
     "ipv6_percent": 0.0,
     "large": false,
     "allowed": false
@@ -90,12 +90,12 @@
       "name": "Re-filter-lists — ipsum.lst",
       "url": "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/ipsum.lst",
       "status": "ok",
-      "entries": 27546,
-      "ipv4_entries": 27546,
+      "entries": 27539,
+      "ipv4_entries": 27539,
       "ipv6_entries": 0,
       "ignored_lines": 0,
       "bytes": 471886,
-      "sha256": "5812c97fd18e82e9df9ed259f3204d02542ede8d7db3467895f665451f550eab"
+      "sha256": "adfdcb372b5a93d3d18729dc4211bc8291549cc3f919a69983382852bbd73a34"
     },
     {
       "key": "github-meta",
@@ -113,9 +113,9 @@
   "exclusions": {
     "ripe_ru": {
       "url": "https://stat.ripe.net/data/country-resource-list/data.json?resource=RU&v4_format=prefix",
-      "ipv4_prefixes": 11554,
+      "ipv4_prefixes": 11557,
       "ipv6_prefixes": 2173,
-      "bytes": 290420
+      "bytes": 290490
     },
     "bogon_prefixes": 33
   },
